@@ -52,11 +52,13 @@ export function ProductModal({
   business,
   onClose,
   theme = "classic",
+  categoryName,
 }: {
   product: Product | null;
   business: Business;
   onClose: () => void;
   theme?: Theme;
+  categoryName?: string;
 }) {
   const skin = modalSkin(theme);
   // Lock background scroll while open so the catalog stays exactly where it was.
@@ -95,7 +97,13 @@ export function ProductModal({
             exit={{ y: "100%" }}
             transition={{ type: "spring", damping: 32, stiffness: 320 }}
           >
-            <ProductModalBody product={product} business={business} onClose={onClose} theme={theme} />
+            <ProductModalBody
+              product={product}
+              business={business}
+              onClose={onClose}
+              theme={theme}
+              categoryName={categoryName}
+            />
           </motion.div>
         </motion.div>
       )}
@@ -109,11 +117,13 @@ function ProductModalBody({
   business,
   onClose,
   theme,
+  categoryName,
 }: {
   product: Product;
   business: Business;
   onClose: () => void;
   theme: Theme;
+  categoryName?: string;
 }) {
   const add = useCartStore((s) => s.add);
   const { t, locale } = useI18n();
@@ -135,11 +145,14 @@ function ProductModalBody({
 
   return (
     <>
+      {/* Pinned high above the sheet (z-50) with a solid high-contrast chip so
+          it is never buried under the carousel or long titles, on light or dark
+          theme sheets alike. */}
       <button
         type="button"
         onClick={onClose}
         aria-label="Close"
-        className="absolute end-3 top-3 z-20 rounded-full bg-white/80 p-1.5 text-gray-700 shadow backdrop-blur"
+        className="absolute end-3 top-3 z-50 flex h-9 w-9 items-center justify-center rounded-full bg-white text-gray-900 shadow-lg ring-1 ring-black/10"
       >
         <X size={20} />
       </button>
@@ -155,6 +168,11 @@ function ProductModalBody({
         <div className="flex flex-col gap-4 p-5">
           <div>
             <h2 className="text-xl font-bold">{product.name}</h2>
+            {categoryName && (
+              <p className="mt-0.5 text-xs font-medium uppercase tracking-wide text-gray-400">
+                {categoryName}
+              </p>
+            )}
             {description && (
               <p className="mt-1 text-sm leading-relaxed text-gray-600">{description}</p>
             )}

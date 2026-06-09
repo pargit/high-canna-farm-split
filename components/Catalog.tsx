@@ -9,6 +9,7 @@ import { CategoryNav, ALL_CATEGORY } from "./CategoryNav";
 import { ProductCard } from "./ProductCard";
 import { ProductModal } from "./ProductModal";
 import { Cart } from "./Cart";
+import { BackToTop } from "./BackToTop";
 import { CartoonStorefront } from "./cartoon/CartoonStorefront";
 import { LuxuryStorefront } from "./luxury/LuxuryStorefront";
 
@@ -44,6 +45,10 @@ export function Catalog({
   const visibleSections =
     activeCat === ALL_CATEGORY ? sections : sections.filter((s) => s.category.id === activeCat);
 
+  // Parent category name for the meta-tag shown under product titles.
+  const categoryName = (id: string) => categories.find((c) => c.id === id)?.name;
+  const activeCategoryName = active ? categoryName(active.category_id) : undefined;
+
   // Non-classic themes swap the whole storefront chrome but reuse the same data,
   // cart store, and product modal (passed the theme so they match the skin).
   if (theme !== "classic") {
@@ -61,8 +66,10 @@ export function Catalog({
           product={active}
           business={business}
           theme={theme}
+          categoryName={activeCategoryName}
           onClose={() => setActive(null)}
         />
+        <BackToTop />
       </>
     );
   }
@@ -103,6 +110,7 @@ export function Catalog({
                   key={product.id}
                   product={product}
                   business={business}
+                  categoryName={category.name}
                   onOpen={setActive}
                 />
               ))}
@@ -112,7 +120,13 @@ export function Catalog({
       </main>
 
       <Cart business={business} />
-      <ProductModal product={active} business={business} onClose={() => setActive(null)} />
+      <ProductModal
+        product={active}
+        business={business}
+        categoryName={activeCategoryName}
+        onClose={() => setActive(null)}
+      />
+      <BackToTop />
     </div>
   );
 }

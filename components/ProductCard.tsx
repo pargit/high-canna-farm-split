@@ -14,10 +14,12 @@ import { useI18n } from "@/lib/i18n/context";
 export function ProductCard({
   product,
   business,
+  categoryName,
   onOpen,
 }: {
   product: Product;
   business: Business;
+  categoryName?: string;
   onOpen: (product: Product) => void;
 }) {
   const add = useCartStore((s) => s.add);
@@ -96,6 +98,11 @@ export function ProductCard({
 
       <button type="button" onClick={() => onOpen(product)} className="px-3 py-2 text-start">
         <span className="line-clamp-1 text-sm font-semibold">{product.name}</span>
+        {categoryName && (
+          <span className="line-clamp-1 text-[11px] font-medium uppercase tracking-wide text-gray-400">
+            {categoryName}
+          </span>
+        )}
         <span className="line-clamp-1 text-xs text-gray-500">
           {optionCount === 1
             ? t("optionsOne", { count: optionCount })

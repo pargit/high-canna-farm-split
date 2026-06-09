@@ -35,3 +35,15 @@ Historical log of completed features, architecture definitions, and bug fixes.
 - Fixed background blending issues on cartoon custom layout drawers by fixing overlapping class combinations inside component definitions.
 - Fixed stacking visibility bugs where high-priority sticky navigations overlapped active display modal overlays.
 - Added a deletion verification workflow where clearing the cart triggers a notification toast requiring user interaction before flushing cart data.
+
+### Multi-Site Split & Price Isolation (Phase 1)
+- Migration `0006_site_pricing_isolation.sql` adds a checked `site_target` (`local_thai|tourist`) column to `product_variations`; seed data + `seed.sql` carry both price tiers.
+- `lib/site.ts` is the single source of truth for the active build profile: strict `NEXT_PUBLIC_SITE_TARGET` validation, per-site locale sets, and the picker-visibility flag.
+- `lib/data.ts` force-filters customer-facing variations by the active site (SQL `!inner` + `.eq`, plus a defensive JS guard) and hides products with no tier for the site.
+- Locale is locked per site — Thai-only with no picker on `local_thai`; English/Hebrew toggle on `tourist`. A stored locale from the other site is sanitized on rehydrate.
+- Admin `ProductEditor` edits both tiers side by side as independent option lists.
+
+### Category Filtering & "Back to Top" (Phases 2–3)
+- Category pills became a controlled layout filter (was scroll-to-section) with an "All" default, across classic/cartoon/luxury. New i18n key `all`.
+- Floating back-to-top button (`BackToTop.tsx`): appears past 300px, smooth-scrolls to top, logical `end` inset (auto RTL flip).
+- Product modal close button hardened to `z-50` with a high-contrast chip; parent category meta-tag shown under product titles in card + modal.

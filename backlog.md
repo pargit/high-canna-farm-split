@@ -5,44 +5,21 @@ All upcoming development tasks organized by execution phase.
 ---
 
 ## Phase 1: Architectural Split & Price Isolation (Multi-Site Configuration)
-- [ ] **Database Pricing Migration**
-  - Create a migration file `0006_site_pricing_isolation.sql` to add a `site_target` column (`TEXT` or `ENUM` check constraint for `'local_thai' | 'tourist'`) to `product_variations`.
-  - Update `supabase/seed.sql` and `lib/seed-data.ts` to include matching site-isolated variations and mock pricing tiers.
-- [ ] **Environment Variable Profile Hook**
-  - Add strict build configuration validation parsing `NEXT_PUBLIC_SITE_TARGET` (`local_thai` vs `tourist`).
-- [ ] **Server-Side Price Filtration**
-  - Update customer-facing database query layers (`lib/data.ts`) to forcefully filter child `product_variations` by the active `NEXT_PUBLIC_SITE_TARGET` value. Ensure unselected tier prices are stripped completely before reaching client state.
-- [ ] **Site A Implementation (`local_thai`)**
-  - Lock active runtime locale strictly to Thai.
-  - Completely strip the language selector dropdown component out of the layout header.
-- [ ] **Site B Implementation (`tourist`)**
-  - Lock available dictionary locales to English and Hebrew.
-  - Strip the Thai option entirely out of the language picker UI array while keeping English/Hebrew toggle capability active.
-- [ ] **Admin Product Dashboard Tier Controls**
-  - Modify the Admin Product Form component to allow administrative users to specify distinct, separate itemized price variations for both Local Thai and Tourist scopes simultaneously.
+- [x] **Database Pricing Migration** — `0006_site_pricing_isolation.sql` adds `site_target` (checked `local_thai|tourist`, default `tourist`) to `product_variations`; `seed.sql` + `lib/seed-data.ts` carry both tiers.
+- [x] **Environment Variable Profile Hook** — `lib/site.ts` strictly validates `NEXT_PUBLIC_SITE_TARGET` (absent → `tourist`; invalid → build fails).
+- [x] **Server-Side Price Filtration** — `lib/data.ts` force-filters variations by active site (`!inner` + `.eq` in SQL, defensive JS filter), and drops products with no tier for the site.
+- [x] **Site A Implementation (`local_thai`)** — locale locked to Thai; language picker stripped from classic/cartoon/luxury headers.
+- [x] **Site B Implementation (`tourist`)** — locales locked to EN/HE; Thai removed from the picker array; stored cross-site locale sanitized on rehydrate.
+- [x] **Admin Product Dashboard Tier Controls** — `ProductEditor` shows two independent price lists (Tourist / Local Thai); `actions.ts` persists `site_target`.
 
 ## Phase 2: Category Filtering & Logic
-- [ ] **Dynamic Category State Engine**
-  - Transition the storefront category pill selector component away from native viewport scroll behaviors.
-  - Hook selection events directly into the product grid state to render only items sharing the clicked category ID.
-- [ ] **"All" Category Integration**
-  - Inject an automated "All" category option into the sticky selector row.
-  - Add translatable dictionary variables for the item string (`הכל` / `All` / `ทั้งหมด`).
-  - Enforce "All" as the default active state on system mount. Ensure clicking it resets active layout filters to show the entire catalog.
+- [x] **Dynamic Category State Engine** — `CategoryNav` is now a controlled filter (no scroll); selection drives `visibleSections` in Catalog and both theme storefronts.
+- [x] **"All" Category Integration** — "All" pill injected first, default active on mount, resets to full catalog. New i18n key `all` (`All`/`הכל`/`ทั้งหมด`).
 
 ## Phase 3: UI/UX Improvements & Bug Fixes
-- [ ] **Floating "Back to Top" Core Component**
-  - Implement a layout button tracking viewport visibility thresholds.
-  - Hide component until a `300px` scroll target is achieved. Tapping it triggers `scroll-behavior: smooth` directly to coordinate `0`.
-  - Apply logical styling parameters: position bottom-right on LTR orientations, and automatically flip to bottom-left layout positioning for RTL (Hebrew profile).
-- [ ] **Product Close Button ('X') Visibility Fix**
-  - Resolve truncation errors where the modal close button goes off-screen or gets buried under long text.
-  - Establish a high stacking priority (`z-index: 50+` or pin explicitly within fixed overlay context).
-  - Check container overflow properties and verify clean high-contrast color metrics against dark and light sheet themes.
-- [ ] **Display Category Meta-Tag**
-  - Read product structural relationships inside `ProductCard` and `ProductModal`.
-  - Render the parent category name text alignment metadata directly below the primary product title.
-  - Format using low-weight secondary typographical styles (muted text color, smaller font sizing, or subtle styling badges).
+- [x] **Floating "Back to Top" Core Component** — `components/BackToTop.tsx`; hidden < 300px scroll, smooth scroll to 0, logical `end` inset (auto-flips RTL). Rendered for all themes.
+- [x] **Product Close Button ('X') Visibility Fix** — modal X bumped to `z-50`, solid white chip + ring for high contrast on light/dark sheets.
+- [x] **Display Category Meta-Tag** — parent category name rendered under the title in `ProductCard` and `ProductModal` (muted, uppercase, small).
 
 ---
 
