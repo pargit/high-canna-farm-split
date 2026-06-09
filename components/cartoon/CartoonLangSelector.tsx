@@ -3,13 +3,17 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
-import { LOCALES, LOCALE_META } from "@/lib/i18n/translations";
+import { LOCALE_META } from "@/lib/i18n/translations";
+import { AVAILABLE_LOCALES, SHOW_LANGUAGE_PICKER } from "@/lib/site";
 
 // Cartoon-styled language picker (mirrors BrandHeader's, different skin).
 export function CartoonLangSelector() {
   const [open, setOpen] = useState(false);
   const { locale, setLocale } = useI18n();
   const current = LOCALE_META[locale];
+
+  // Single-locale sites (local_thai) have no picker at all.
+  if (!SHOW_LANGUAGE_PICKER) return null;
 
   return (
     <div className="relative">
@@ -28,7 +32,7 @@ export function CartoonLangSelector() {
 
       {open && (
         <ul className="ctn-lang-menu" role="listbox">
-          {LOCALES.map((code) => {
+          {AVAILABLE_LOCALES.map((code) => {
             const meta = LOCALE_META[code];
             return (
               <li key={code}>

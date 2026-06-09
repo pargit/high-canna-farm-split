@@ -7,7 +7,8 @@
       "Bash(grep -E \"^\\(K:|[A-Z]:\\\\\\\\\\\\\\\\|components|lib|app|  [0-9]+:[0-9]+|✖\\)\")",
       "Bash(taskkill /PID 15172 /F)",
       "Bash(netstat -ano)",
-      "PowerShell($p = \\(Get-NetTCPConnection -LocalPort 3000 -State Listen -ErrorAction SilentlyContinue\\).OwningProcess; if \\($p\\) { Stop-Process -Id $p -Force; \"stopped PID $p\" } else { \"nothing on 3000\" }; Start-Sleep -Seconds 1)"
+      "PowerShell($p = \\(Get-NetTCPConnection -LocalPort 3000 -State Listen -ErrorAction SilentlyContinue\\).OwningProcess; if \\($p\\) { Stop-Process -Id $p -Force; \"stopped PID $p\" } else { \"nothing on 3000\" }; Start-Sleep -Seconds 1)",
+      "Bash(git commit -q -m 'feat: Phase 1 — multi-site split & price isolation *)"
     ]
   }
 }

@@ -1,4 +1,4 @@
-import type { Business, Category, Product } from "../types";
+import type { Business, Category, Product, SiteTarget } from "../types";
 import { coerceTheme } from "../types";
 import { createClient } from "../supabase/server";
 
@@ -79,6 +79,7 @@ export async function getAdminProducts(): Promise<Product[]> {
         name: v.name,
         value: Number(v.value),
         price: Number(v.price),
+        site_target: (v.site_target ?? "tourist") as SiteTarget,
       }))
       .sort((a, b) => a.price - b.price),
     reviews: [],
@@ -98,7 +99,14 @@ interface ProductRow {
   is_out_of_stock: boolean;
   sort_order: number;
   product_variations:
-    | { id: string; product_id: string; name: string | null; value: string | number; price: string | number }[]
+    | {
+        id: string;
+        product_id: string;
+        name: string | null;
+        value: string | number;
+        price: string | number;
+        site_target: SiteTarget | null;
+      }[]
     | null;
 }
 

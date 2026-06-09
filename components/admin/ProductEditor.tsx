@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Loader2, Plus, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
-import type { Category, Product, UnitType } from "@/lib/types";
+import type { Category, Product, SiteTarget, UnitType } from "@/lib/types";
 import {
   createProduct,
   updateProduct,
@@ -17,7 +17,15 @@ interface VarRow {
   name: string;
   value: string;
   price: string;
+  site_target: SiteTarget;
 }
+
+// The two price tiers a product can carry simultaneously. Each renders its own
+// option list; a product may have options for one site, the other, or both.
+const PRICE_TIERS: { site: SiteTarget; label: string; hint: string }[] = [
+  { site: "tourist", label: "Tourist site prices", hint: "English / Hebrew site" },
+  { site: "local_thai", label: "Local Thai site prices", hint: "Thai-only site" },
+];
 
 const label = "mb-1 block text-sm font-medium";
 const input =
@@ -49,14 +57,17 @@ export function ProductEditor({
           name: v.name ?? "",
           value: String(v.value),
           price: String(v.price),
+          site_target: v.site_target,
         }))
-      : [{ name: "", value: "", price: "" }],
+      : // New product: start each tier with one empty row.
+        PRICE_TIERS.map((t) => ({ name: "", value: "", price: "", site_target: t.site })),
   );
   const [saving, setSaving] = useState(false);
 
-  const setVar = (i: number, key: keyof VarRow, val: string) =>
+  const setVar = (i: number, key: "name" | "value" | "price", val: string) =>
     setVariations((rows) => rows.map((r, idx) => (idx === i ? { ...r, [key]: val } : r)));
-  const addVar = () => setVariations((r) => [...r, { name: "", value: "", price: "" }]);
+  const addVar = (site: SiteTarget) =>
+    setVariations((r) => [...r, { name: "", value: "", price: "", site_target: site }]);
   const removeVar = (i: number) => setVariations((r) => r.filter((_, idx) => idx !== i));
 
   const save = async (e: React.FormEvent) => {
@@ -66,7 +77,12 @@ export function ProductEditor({
 
     const parsed: VariationInput[] = variations
       .filter((v) => v.price.trim() !== "" && v.value.trim() !== "")
-      .map((v) => ({ name: v.name.trim() || null, value: Number(v.value), price: Number(v.price) }));
+      .map((v) => ({
+        name: v.name.trim() || null,
+        value: Number(v.value),
+        price: Number(v.price),
+        site_target: v.site_target,
+      }));
     if (parsed.length === 0) return toast.error("Add at least one option with a value and price.");
     if (parsed.some((v) => Number.isNaN(v.value) || Number.isNaN(v.price)))
       return toast.error("Option value and price must be numbers.");
@@ -178,51 +194,63 @@ export function ProductEditor({
             <MediaUploader value={media} onChange={setMedia} max={5} />
           </div>
 
-          <div>
-            <label className={label}>Options &amp; pricing</label>
-            <div className="flex flex-col gap-2">
-              {variations.map((v, i) => (
-                <div key={i} className="flex items-center gap-2">
-                  <input
-                    className={`${input} flex-1`}
-                    placeholder="Label (optional)"
-                    value={v.name}
-                    onChange={(e) => setVar(i, "name", e.target.value)}
-                  />
-                  <input
-                    className="w-20 rounded-xl border border-gray-200 px-2 py-2 text-sm outline-none focus:border-interactive-blue"
-                    placeholder="Amt"
-                    inputMode="decimal"
-                    value={v.value}
-                    onChange={(e) => setVar(i, "value", e.target.value)}
-                  />
-                  <input
-                    className="w-24 rounded-xl border border-gray-200 px-2 py-2 text-sm outline-none focus:border-interactive-blue"
-                    placeholder="Price"
-                    inputMode="decimal"
-                    value={v.price}
-                    onChange={(e) => setVar(i, "price", e.target.value)}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => removeVar(i)}
-                    aria-label="Remove option"
-                    className="text-gray-300 hover:text-red-500"
-                  >
-                    <Trash2 size={16} />
-                  </button>
+          {/* Options & pricing — one independent list per site target so the
+              two price tiers are edited (and isolated) side by side. */}
+          {PRICE_TIERS.map((tier) => {
+            const rows = variations
+              .map((v, i) => ({ v, i }))
+              .filter(({ v }) => v.site_target === tier.site);
+            return (
+              <div key={tier.site}>
+                <label className={label}>
+                  {tier.label}
+                  <span className="ms-1 font-normal text-gray-400">({tier.hint})</span>
+                </label>
+                <div className="flex flex-col gap-2">
+                  {rows.map(({ v, i }) => (
+                    <div key={i} className="flex items-center gap-2">
+                      <input
+                        className={`${input} flex-1`}
+                        placeholder="Label (optional)"
+                        value={v.name}
+                        onChange={(e) => setVar(i, "name", e.target.value)}
+                      />
+                      <input
+                        className="w-20 rounded-xl border border-gray-200 px-2 py-2 text-sm outline-none focus:border-interactive-blue"
+                        placeholder="Amt"
+                        inputMode="decimal"
+                        value={v.value}
+                        onChange={(e) => setVar(i, "value", e.target.value)}
+                      />
+                      <input
+                        className="w-24 rounded-xl border border-gray-200 px-2 py-2 text-sm outline-none focus:border-interactive-blue"
+                        placeholder="Price"
+                        inputMode="decimal"
+                        value={v.price}
+                        onChange={(e) => setVar(i, "price", e.target.value)}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => removeVar(i)}
+                        aria-label="Remove option"
+                        className="text-gray-300 hover:text-red-500"
+                      >
+                        <Trash2 size={16} />
+                      </button>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
-            <button
-              type="button"
-              onClick={addVar}
-              className="mt-2 flex items-center gap-1.5 text-sm font-medium text-interactive-blue"
-            >
-              <Plus size={16} />
-              Add option
-            </button>
-          </div>
+                <button
+                  type="button"
+                  onClick={() => addVar(tier.site)}
+                  className="mt-2 flex items-center gap-1.5 text-sm font-medium text-interactive-blue"
+                >
+                  <Plus size={16} />
+                  Add option
+                </button>
+              </div>
+            );
+          })}
 
           <div className="flex gap-5">
             <label className="flex items-center gap-2 text-sm">

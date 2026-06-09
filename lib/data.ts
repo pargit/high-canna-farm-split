@@ -1,10 +1,11 @@
-import type { Business, Category, Product, UnitType } from "./types";
+import type { Business, Category, Product, SiteTarget, UnitType } from "./types";
 import { coerceTheme } from "./types";
 import {
   business as seedBusiness,
   categories as seedCategories,
   products as seedProducts,
 } from "./seed-data";
+import { SITE_TARGET } from "./site";
 import { isSupabaseConfigured } from "./supabase/env";
 import { createClient } from "./supabase/server";
 
@@ -48,6 +49,7 @@ interface VariationRow {
   value: string | number;
   price: string | number;
   sort_order: number;
+  site_target: SiteTarget | null;
 }
 
 interface ReviewRow {
@@ -108,13 +110,18 @@ function mapProduct(r: ProductRow): Product {
     media_urls: r.media_urls ?? [],
     is_hidden: r.is_hidden,
     is_out_of_stock: r.is_out_of_stock,
+    // Force site-target isolation: a defensive client-side guard on top of the
+    // SQL filter so an unfiltered/over-broad query can never leak the other
+    // site's price tier to the customer.
     variations: (r.product_variations ?? [])
+      .filter((v) => (v.site_target ?? "tourist") === SITE_TARGET)
       .map((v) => ({
         id: v.id,
         product_id: v.product_id,
         name: v.name,
         value: Number(v.value),
         price: Number(v.price),
+        site_target: (v.site_target ?? "tourist") as SiteTarget,
       }))
       .sort((a, b) => a.price - b.price),
     // Approved-only, newest first (defensive — RLS already restricts anon).
@@ -157,13 +164,24 @@ export async function getProducts(): Promise<Product[]> {
   if (!isSupabaseConfigured) {
     return seedProducts
       .filter((p) => !p.is_hidden)
-      .map((p) => ({ ...p, reviews: p.reviews.filter((r) => r.is_approved) }));
+      .map((p) => ({
+        ...p,
+        variations: p.variations.filter((v) => v.site_target === SITE_TARGET),
+        reviews: p.reviews.filter((r) => r.is_approved),
+      }))
+      // No price tier for this site → product is not sold here, hide it.
+      .filter((p) => p.variations.length > 0);
   }
   const supabase = await createClient();
+  // !inner + the site_target filter drop products that have no variation for
+  // the active site, so a tourist-only product never appears on the Thai site.
   const { data } = await supabase
     .from("products")
-    .select("*, product_variations(*), product_reviews(*)")
+    .select("*, product_variations!inner(*), product_reviews(*)")
     .eq("is_hidden", false)
+    .eq("product_variations.site_target", SITE_TARGET)
     .order("sort_order");
-  return ((data as ProductRow[] | null) ?? []).map(mapProduct);
+  return ((data as ProductRow[] | null) ?? [])
+    .map(mapProduct)
+    .filter((p) => p.variations.length > 0);
 }

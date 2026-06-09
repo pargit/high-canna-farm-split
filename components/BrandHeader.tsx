@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
-import { LOCALES, LOCALE_META } from "@/lib/i18n/translations";
+import { LOCALE_META } from "@/lib/i18n/translations";
+import { AVAILABLE_LOCALES, SHOW_LANGUAGE_PICKER } from "@/lib/site";
 
 // Sticky brand banner with a working language selector (English / Hebrew / Thai).
 // Selecting a language updates the i18n context, which persists the choice and
@@ -23,7 +24,7 @@ export function BrandHeader({
     <header className="sticky top-0 z-30 flex h-14 items-center justify-center bg-white px-4 shadow-sm">
       <h1 className="text-lg font-bold tracking-tight">💚 {name} 💚</h1>
 
-      {showTranslate && (
+      {SHOW_LANGUAGE_PICKER && showTranslate && (
         <div className="absolute end-3">
           <button
             type="button"
@@ -43,7 +44,7 @@ export function BrandHeader({
               className="absolute end-0 mt-1 w-32 overflow-hidden rounded-xl border border-gray-100 bg-white py-1 shadow-lg"
               role="listbox"
             >
-              {LOCALES.map((code) => {
+              {AVAILABLE_LOCALES.map((code) => {
                 const meta = LOCALE_META[code];
                 return (
                   <li key={code}>

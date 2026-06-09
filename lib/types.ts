@@ -4,6 +4,12 @@
 
 export type UnitType = "weight_g" | "volume_ml" | "quantity_pcs";
 
+// Multi-site price segregation. Each product variation belongs to exactly one
+// site target; customer queries force-filter by the active build profile so the
+// two sites' price tiers never cross-expose. See CLAUDE.md and lib/site.ts.
+export type SiteTarget = "local_thai" | "tourist";
+export const SITE_TARGETS: SiteTarget[] = ["local_thai", "tourist"];
+
 // Storefront visual theme (Admin → Settings). Same data + functionality, just a
 // different skin. "classic" = original clean UI; "cartoon" = sticker style;
 // "luxury" = deep green/gold serif. See CLAUDE.md "Storefront themes".
@@ -46,6 +52,7 @@ export interface ProductVariation {
   name: string | null; // optional label, e.g. "20g Set"
   value: number; // numeric amount matching the product's unit_type
   price: number;
+  site_target: SiteTarget; // which site this price tier belongs to
 }
 
 export interface ProductReview {

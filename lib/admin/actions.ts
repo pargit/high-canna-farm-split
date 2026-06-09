@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { createClient } from "../supabase/server";
-import type { Theme, UnitType } from "../types";
+import type { SiteTarget, Theme, UnitType } from "../types";
 
 // Server Actions for all admin mutations. They run with the admin session, so
 // RLS authorizes them. Each revalidates the storefront ("/") and the relevant
@@ -113,6 +113,7 @@ export interface VariationInput {
   name: string | null;
   value: number;
   price: number;
+  site_target: SiteTarget;
 }
 
 async function replaceVariations(
@@ -132,6 +133,7 @@ async function replaceVariations(
       value: v.value,
       price: v.price,
       sort_order: i,
+      site_target: v.site_target,
     }));
     const { error } = await supabase.from("product_variations").insert(rows);
     if (error) return { error: error.message };

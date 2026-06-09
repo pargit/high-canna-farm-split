@@ -5,12 +5,12 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import {
   createTranslator,
-  DEFAULT_LOCALE,
   dirFor,
   type Locale,
   type TFunction,
   type UiOverrides,
 } from "./translations";
+import { SITE_DEFAULT_LOCALE, coerceSiteLocale } from "../site";
 
 // Locale lives in a persisted Zustand store (same pattern as the cart). Server
 // and first client paint use DEFAULT_LOCALE, so there's no hydration mismatch;
@@ -23,8 +23,11 @@ interface LocaleState {
 const useLocaleStore = create<LocaleState>()(
   persist(
     (set) => ({
-      locale: DEFAULT_LOCALE,
-      setLocale: (locale) => set({ locale }),
+      // Default to this site's first allowed locale (Thai for local_thai,
+      // English for tourist). A stored value from another site is sanitized on
+      // rehydrate so e.g. the Thai site never renders in English.
+      locale: SITE_DEFAULT_LOCALE,
+      setLocale: (locale) => set({ locale: coerceSiteLocale(locale) }),
     }),
     // skipHydration: don't read localStorage at import time. We rehydrate after
     // mount so the server and first client render both use DEFAULT_LOCALE — a
@@ -53,10 +56,15 @@ export function LanguageProvider({
   const locale = useLocaleStore((s) => s.locale);
   const setLocale = useLocaleStore((s) => s.setLocale);
 
-  // Load the persisted locale after mount (see skipHydration above).
+  // Load the persisted locale after mount (see skipHydration above), then clamp
+  // it to a locale this site allows — a value stored by the other site profile
+  // must not survive (e.g. 'th' on the tourist site).
   useEffect(() => {
     useLocaleStore.persist.rehydrate();
-  }, []);
+    const stored = useLocaleStore.getState().locale;
+    const allowed = coerceSiteLocale(stored);
+    if (allowed !== stored) setLocale(allowed);
+  }, [setLocale]);
 
   // Reflect language/direction on <html> so the whole document (including
   // portaled toasts/modals) flips to RTL for Hebrew.

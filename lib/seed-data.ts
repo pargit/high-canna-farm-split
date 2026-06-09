@@ -43,8 +43,10 @@ export const products: Product[] = [
     is_hidden: false,
     is_out_of_stock: false,
     variations: [
-      { id: "var-bundle-20", product_id: "prod-bundle", name: "20g Set", value: 20, price: 4000 },
-      { id: "var-bundle-30", product_id: "prod-bundle", name: "30g Set", value: 30, price: 5500 },
+      { id: "var-bundle-20", product_id: "prod-bundle", name: "20g Set", value: 20, price: 4000, site_target: "tourist" },
+      { id: "var-bundle-30", product_id: "prod-bundle", name: "30g Set", value: 30, price: 5500, site_target: "tourist" },
+      { id: "var-bundle-20-th", product_id: "prod-bundle", name: "20g Set", value: 20, price: 3000, site_target: "local_thai" },
+      { id: "var-bundle-30-th", product_id: "prod-bundle", name: "30g Set", value: 30, price: 4200, site_target: "local_thai" },
     ],
     reviews: [
       {
@@ -80,9 +82,12 @@ export const products: Product[] = [
     is_hidden: false,
     is_out_of_stock: false,
     variations: [
-      { id: "var-nl-1", product_id: "prod-northern", name: null, value: 1, price: 350 },
-      { id: "var-nl-5", product_id: "prod-northern", name: null, value: 5, price: 1600 },
-      { id: "var-nl-10", product_id: "prod-northern", name: null, value: 10, price: 3000 },
+      { id: "var-nl-1", product_id: "prod-northern", name: null, value: 1, price: 350, site_target: "tourist" },
+      { id: "var-nl-5", product_id: "prod-northern", name: null, value: 5, price: 1600, site_target: "tourist" },
+      { id: "var-nl-10", product_id: "prod-northern", name: null, value: 10, price: 3000, site_target: "tourist" },
+      { id: "var-nl-1-th", product_id: "prod-northern", name: null, value: 1, price: 250, site_target: "local_thai" },
+      { id: "var-nl-5-th", product_id: "prod-northern", name: null, value: 5, price: 1100, site_target: "local_thai" },
+      { id: "var-nl-10-th", product_id: "prod-northern", name: null, value: 10, price: 2000, site_target: "local_thai" },
     ],
     reviews: [
       {
@@ -108,8 +113,10 @@ export const products: Product[] = [
     is_hidden: false,
     is_out_of_stock: true, // demonstrates the out-of-stock overlay + disabled CTA
     variations: [
-      { id: "var-haze-1", product_id: "prod-haze", name: null, value: 1, price: 400 },
-      { id: "var-haze-5", product_id: "prod-haze", name: null, value: 5, price: 1800 },
+      { id: "var-haze-1", product_id: "prod-haze", name: null, value: 1, price: 400, site_target: "tourist" },
+      { id: "var-haze-5", product_id: "prod-haze", name: null, value: 5, price: 1800, site_target: "tourist" },
+      { id: "var-haze-1-th", product_id: "prod-haze", name: null, value: 1, price: 300, site_target: "local_thai" },
+      { id: "var-haze-5-th", product_id: "prod-haze", name: null, value: 5, price: 1300, site_target: "local_thai" },
     ],
     reviews: [],
   },
@@ -124,8 +131,10 @@ export const products: Product[] = [
     is_hidden: false,
     is_out_of_stock: false,
     variations: [
-      { id: "var-gel-1", product_id: "prod-gelato", name: null, value: 1, price: 450 },
-      { id: "var-gel-5", product_id: "prod-gelato", name: null, value: 5, price: 2100 },
+      { id: "var-gel-1", product_id: "prod-gelato", name: null, value: 1, price: 450, site_target: "tourist" },
+      { id: "var-gel-5", product_id: "prod-gelato", name: null, value: 5, price: 2100, site_target: "tourist" },
+      { id: "var-gel-1-th", product_id: "prod-gelato", name: null, value: 1, price: 320, site_target: "local_thai" },
+      { id: "var-gel-5-th", product_id: "prod-gelato", name: null, value: 5, price: 1500, site_target: "local_thai" },
     ],
     reviews: [
       {
@@ -150,8 +159,10 @@ export const products: Product[] = [
     is_hidden: false,
     is_out_of_stock: false,
     variations: [
-      { id: "var-gum-10", product_id: "prod-gummies", name: "Pack of 10", value: 10, price: 600 },
-      { id: "var-gum-20", product_id: "prod-gummies", name: "Pack of 20", value: 20, price: 1100 },
+      { id: "var-gum-10", product_id: "prod-gummies", name: "Pack of 10", value: 10, price: 600, site_target: "tourist" },
+      { id: "var-gum-20", product_id: "prod-gummies", name: "Pack of 20", value: 20, price: 1100, site_target: "tourist" },
+      { id: "var-gum-10-th", product_id: "prod-gummies", name: "Pack of 10", value: 10, price: 450, site_target: "local_thai" },
+      { id: "var-gum-20-th", product_id: "prod-gummies", name: "Pack of 20", value: 20, price: 800, site_target: "local_thai" },
     ],
     reviews: [],
   },
@@ -165,7 +176,8 @@ export const products: Product[] = [
     is_hidden: true, // demonstrates server-side hidden filtering
     is_out_of_stock: false,
     variations: [
-      { id: "var-secret-1", product_id: "prod-secret", name: null, value: 1, price: 999 },
+      { id: "var-secret-1", product_id: "prod-secret", name: null, value: 1, price: 999, site_target: "tourist" },
+      { id: "var-secret-1-th", product_id: "prod-secret", name: null, value: 1, price: 700, site_target: "local_thai" },
     ],
     reviews: [],
   },
