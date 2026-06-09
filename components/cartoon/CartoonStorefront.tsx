@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { Clock, MapPin, Phone, MessageCircle } from "lucide-react";
 import type { Business, Category, Product } from "@/lib/types";
 import { localizedText } from "@/lib/format";
@@ -9,6 +9,7 @@ import { cartoonFontVars } from "@/lib/fonts";
 import { MediaCarousel } from "../MediaCarousel";
 import { CartoonProductCard, CARTOON_TINTS } from "./CartoonProductCard";
 import { CartoonLangSelector } from "./CartoonLangSelector";
+import { ALL_CATEGORY } from "../CategoryNav";
 
 // Cartoon-themed storefront chrome (cartoon-design-system.md). Renders the same
 // real data as the classic Catalog — utility bar → nav → cover → metadata →
@@ -43,9 +44,10 @@ export function CartoonStorefront({
     [categories, products],
   );
 
-  const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
+  // Category filter — "All" default; pills filter the grid, not scroll (§2.4).
+  const [activeCat, setActiveCat] = useState<string>(ALL_CATEGORY);
+  const visibleSections =
+    activeCat === ALL_CATEGORY ? sections : sections.filter((s) => s.category.id === activeCat);
 
   // A global tint counter so the palette rotates continuously across all cards.
   let tintIndex = 0;
@@ -105,8 +107,20 @@ export function CartoonStorefront({
 
       {sections.length > 0 && (
         <div className="ctn-cats">
+          <button
+            type="button"
+            className={activeCat === ALL_CATEGORY ? "is-active" : ""}
+            onClick={() => setActiveCat(ALL_CATEGORY)}
+          >
+            {t("all")}
+          </button>
           {sections.map(({ category }) => (
-            <button key={category.id} type="button" onClick={() => scrollTo(`ctn-cat-${category.id}`)}>
+            <button
+              key={category.id}
+              type="button"
+              className={activeCat === category.id ? "is-active" : ""}
+              onClick={() => setActiveCat(category.id)}
+            >
               {category.emoji ? `${category.emoji} ` : ""}
               {category.name}
             </button>
@@ -115,7 +129,7 @@ export function CartoonStorefront({
       )}
 
       <main className="ctn-main">
-        {sections.map(({ category, items }) => (
+        {visibleSections.map(({ category, items }) => (
           <section key={category.id} id={`ctn-cat-${category.id}`} style={{ scrollMarginTop: "132px" }}>
             <div className="ctn-section-head">
               <span className="ctn-ico">{category.emoji ?? "🌿"}</span>

@@ -185,6 +185,7 @@
   cursor: pointer;
 }
 .lux-cats button:hover { border-color: var(--gold); color: var(--gold); }
+.lux-cats button.is-active { border-color: var(--gold); color: var(--gold); background: rgba(201, 162, 92, 0.12); }
 
 /* ── Sections + grid ────────────────────────────────────────────────────── */
 .lux-main { padding: 36px 24px 64px; max-width: 1180px; margin: 0 auto; }

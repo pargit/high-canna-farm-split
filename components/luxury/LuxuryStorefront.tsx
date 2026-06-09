@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import type { Business, Category, Product } from "@/lib/types";
 import { localizedText } from "@/lib/format";
 import { useI18n } from "@/lib/i18n/context";
@@ -8,6 +8,7 @@ import { luxuryFontVars } from "@/lib/fonts";
 import { MediaCarousel } from "../MediaCarousel";
 import { LuxuryProductCard } from "./LuxuryProductCard";
 import { LuxuryLangSelector } from "./LuxuryLangSelector";
+import { ALL_CATEGORY } from "../CategoryNav";
 
 // Luxury-themed storefront chrome (luxury-design-system.md). Same real data as
 // the classic Catalog — utility bar → nav → hero → cover → metadata → sticky
@@ -41,9 +42,10 @@ export function LuxuryStorefront({
     [categories, products],
   );
 
-  const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
+  // Category filter — "All" default; pills filter the grid, not scroll (§2.4).
+  const [activeCat, setActiveCat] = useState<string>(ALL_CATEGORY);
+  const visibleSections =
+    activeCat === ALL_CATEGORY ? sections : sections.filter((s) => s.category.id === activeCat);
 
   return (
     <div className={`lux ${luxuryFontVars}`}>
@@ -115,8 +117,20 @@ export function LuxuryStorefront({
 
       {sections.length > 0 && (
         <div className="lux-cats">
+          <button
+            type="button"
+            className={activeCat === ALL_CATEGORY ? "is-active" : ""}
+            onClick={() => setActiveCat(ALL_CATEGORY)}
+          >
+            {t("all")}
+          </button>
           {sections.map(({ category }) => (
-            <button key={category.id} type="button" onClick={() => scrollTo(`lux-cat-${category.id}`)}>
+            <button
+              key={category.id}
+              type="button"
+              className={activeCat === category.id ? "is-active" : ""}
+              onClick={() => setActiveCat(category.id)}
+            >
               {category.name}
             </button>
           ))}
@@ -124,7 +138,7 @@ export function LuxuryStorefront({
       )}
 
       <main className="lux-main">
-        {sections.map(({ category, items }) => (
+        {visibleSections.map(({ category, items }) => (
           <section key={category.id} id={`lux-cat-${category.id}`} style={{ scrollMarginTop: "150px" }}>
             <div className="lux-section-head">
               {category.emoji && <span className="ico">{category.emoji}</span>}

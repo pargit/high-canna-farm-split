@@ -154,6 +154,7 @@
   cursor: pointer;
 }
 .ctn-cats button:hover { transform: translate(-1px, -1px) rotate(-1deg); background: var(--yellow); }
+.ctn-cats button.is-active { background: var(--yellow); transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
 
 /* ── Sections + grid ────────────────────────────────────────────────────── */
 .ctn-main { padding: 26px 22px 80px; max-width: 1180px; margin: 0 auto; }

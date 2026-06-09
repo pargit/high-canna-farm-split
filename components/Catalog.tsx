@@ -5,7 +5,7 @@ import type { Business, Category, Product } from "@/lib/types";
 import { BrandHeader } from "./BrandHeader";
 import { MediaCarousel } from "./MediaCarousel";
 import { StoreMetadata } from "./StoreMetadata";
-import { CategoryNav } from "./CategoryNav";
+import { CategoryNav, ALL_CATEGORY } from "./CategoryNav";
 import { ProductCard } from "./ProductCard";
 import { ProductModal } from "./ProductModal";
 import { Cart } from "./Cart";
@@ -25,6 +25,9 @@ export function Catalog({
   products: Product[];
 }) {
   const [active, setActive] = useState<Product | null>(null);
+  // Category filter — "All" by default (PRD-addons §2.4). Drives which section(s)
+  // render below; it is a layout filter, not a scroll target.
+  const [activeCat, setActiveCat] = useState<string>(ALL_CATEGORY);
   const theme = business.theme;
 
   // Only show categories that actually have (visible) products, so the nav pills
@@ -36,6 +39,10 @@ export function Catalog({
         .filter((s) => s.items.length > 0),
     [categories, products],
   );
+
+  // Apply the active category filter; "All" shows every section.
+  const visibleSections =
+    activeCat === ALL_CATEGORY ? sections : sections.filter((s) => s.category.id === activeCat);
 
   // Non-classic themes swap the whole storefront chrome but reuse the same data,
   // cart store, and product modal (passed the theme so they match the skin).
@@ -73,10 +80,14 @@ export function Catalog({
 
       <StoreMetadata business={business} />
 
-      <CategoryNav categories={sections.map((s) => s.category)} />
+      <CategoryNav
+        categories={sections.map((s) => s.category)}
+        active={activeCat}
+        onSelect={setActiveCat}
+      />
 
       <main>
-        {sections.map(({ category, items }) => (
+        {visibleSections.map(({ category, items }) => (
           <section
             key={category.id}
             id={`category-${category.id}`}

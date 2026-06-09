@@ -21,6 +21,7 @@ export function dirFor(locale: Locale): "ltr" | "rtl" {
 
 const en = {
   chat: "Chat",
+  all: "All",
   fromPrice: "from {price}",
   from: "From",
   outOfStock: "Out of stock",
@@ -66,6 +67,7 @@ export type StringKey = keyof typeof en;
 
 const he: Record<StringKey, string> = {
   chat: "צ׳אט",
+  all: "הכל",
   fromPrice: "החל מ-{price}",
   from: "החל מ-",
   outOfStock: "אזל מהמלאי",
@@ -109,6 +111,7 @@ const he: Record<StringKey, string> = {
 
 const th: Record<StringKey, string> = {
   chat: "แชท",
+  all: "ทั้งหมด",
   fromPrice: "เริ่มต้น {price}",
   from: "เริ่มต้น",
   outOfStock: "สินค้าหมด",
