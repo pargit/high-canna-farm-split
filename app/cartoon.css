@@ -1,0 +1,398 @@
+/*
+ * Cartoon theme — scoped stylesheet (cartoon-design-system.md).
+ * Everything is namespaced under `.ctn` (storefront root) or `.ctn-overlay`
+ * (the cart drawer / product modal, which render as fixed overlays outside the
+ * storefront tree). Nothing here leaks into the classic theme.
+ *
+ * Fonts come from next/font (lib/fonts.ts) via --font-display / --font-body,
+ * attached to the root with `cartoonFontVars`.
+ */
+
+.ctn,
+.ctn-overlay,
+.ctn-bar {
+  --ink: #1d2a1a; /* near-black green — ALL outlines & shadows */
+  --paper: #fef7e4; /* warm cream background */
+  --green: #3fb950;
+  --green-d: #2a8c39;
+  --pink: #ff7eb3;
+  --blue: #5ec6ff;
+  --orange: #ff9f43;
+  --yellow: #ffd23f;
+  --purple: #b388ff;
+  --shadow: 6px 6px 0 var(--ink);
+  --fun: var(--font-display), "Baloo 2", cursive;
+  --body: var(--font-body), "Fredoka", sans-serif;
+}
+
+/* ── Animations ─────────────────────────────────────────────────────────── */
+@keyframes ctn-bob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+@keyframes ctn-pop {
+  0% { transform: scale(0.8); opacity: 0; }
+  60% { transform: scale(1.06); }
+  100% { transform: scale(1); opacity: 1; }
+}
+.ctn .pop { animation: ctn-pop 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+
+/* ── Storefront root ────────────────────────────────────────────────────── */
+.ctn {
+  background: var(--paper);
+  background-image: radial-gradient(var(--green) 1.4px, transparent 1.4px);
+  background-size: 26px 26px;
+  background-position: -13px -13px;
+  color: var(--ink);
+  font-family: var(--body);
+  font-weight: 500;
+  line-height: 1.6;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+.ctn .fun { font-family: var(--fun); }
+
+/* ── Top utility bar ────────────────────────────────────────────────────── */
+.ctn-util {
+  background: var(--ink);
+  color: var(--paper);
+  display: flex;
+  justify-content: center;
+  gap: 26px;
+  flex-wrap: wrap;
+  padding: 9px 18px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.ctn-util span { display: inline-flex; align-items: center; gap: 7px; }
+.ctn-util a { color: var(--yellow); text-decoration: none; }
+
+/* ── Nav ────────────────────────────────────────────────────────────────── */
+.ctn-nav {
+  position: sticky;
+  top: 0;
+  z-index: 30; /* below the product modal (z-40) + cart drawer (z-50) overlays */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 22px;
+  background: var(--paper);
+  border-bottom: 4px solid var(--ink);
+}
+.ctn-brand {
+  font-family: var(--fun);
+  font-weight: 800;
+  font-size: 1.4rem;
+  color: var(--green-d);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ctn-badge {
+  background: var(--green);
+  color: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  box-shadow: 3px 3px 0 var(--ink);
+  font-size: 1.05rem;
+}
+
+/* ── Reusable cartoon button physics ────────────────────────────────────── */
+.ctn-btn {
+  font-family: var(--fun);
+  font-weight: 700;
+  background: var(--green);
+  color: #fff;
+  text-decoration: none;
+  border: 3px solid var(--ink);
+  border-radius: 40px;
+  padding: 10px 18px;
+  box-shadow: var(--shadow);
+  transition: 0.15s;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.ctn-btn:hover { transform: translate(-2px, -2px); box-shadow: 9px 9px 0 var(--ink); }
+.ctn-btn:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
+.ctn-btn:disabled { background: #c4ccbd; cursor: not-allowed; transform: none; box-shadow: 3px 3px 0 var(--ink); }
+
+/* ── Category pill nav (sticky) ─────────────────────────────────────────── */
+.ctn-cats {
+  position: sticky;
+  top: 63px;
+  z-index: 20; /* sticky above cards, but below modal/drawer overlays */
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 13px 18px;
+  background: var(--paper);
+  border-bottom: 4px solid var(--ink);
+  scrollbar-width: none;
+}
+.ctn-cats::-webkit-scrollbar { display: none; }
+.ctn-cats button {
+  flex: none;
+  font-family: var(--fun);
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--ink);
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 40px;
+  padding: 7px 15px;
+  box-shadow: 3px 3px 0 var(--ink);
+  white-space: nowrap;
+  transition: 0.15s;
+  cursor: pointer;
+}
+.ctn-cats button:hover { transform: translate(-1px, -1px) rotate(-1deg); background: var(--yellow); }
+
+/* ── Sections + grid ────────────────────────────────────────────────────── */
+.ctn-main { padding: 26px 22px 80px; max-width: 1180px; margin: 0 auto; }
+.ctn-section-head { display: flex; align-items: center; gap: 14px; margin: 44px 0 24px; }
+.ctn-section-head:first-child { margin-top: 8px; }
+.ctn-section-head h2 {
+  font-family: var(--fun);
+  font-weight: 800;
+  font-size: clamp(1.6rem, 5vw, 2.6rem);
+  color: var(--ink);
+}
+.ctn-ico {
+  font-size: 1.8rem;
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow);
+  transform: rotate(-4deg);
+  flex: none;
+}
+.ctn-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+@media (max-width: 980px) { .ctn-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .ctn-grid { grid-template-columns: 1fr; } }
+
+/* ── Product card ───────────────────────────────────────────────────────── */
+.ctn-card {
+  background: #fff;
+  border: 4px solid var(--ink);
+  border-radius: 24px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+  transition: 0.16s;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-align: start;
+}
+.ctn-card:hover { transform: translate(-3px, -3px) rotate(-0.8deg); box-shadow: 10px 10px 0 var(--ink); }
+.ctn-tile {
+  aspect-ratio: 1;
+  border-radius: 18px;
+  border: 3px solid var(--ink);
+  margin-bottom: 14px;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.ctn-tile img,
+.ctn-tile video { width: 100%; height: 100%; object-fit: cover; }
+.ctn-tile .ctn-face { width: 48%; animation: ctn-bob 5s ease-in-out infinite; }
+.ctn-card.oos { filter: saturate(0.65); }
+.ctn-stamp {
+  position: absolute;
+  top: 12px;
+  inset-inline-end: -6px;
+  background: #ff5c5c;
+  color: #fff;
+  font-family: var(--fun);
+  font-weight: 800;
+  font-size: 0.78rem;
+  border: 3px solid var(--ink);
+  border-radius: 30px;
+  padding: 5px 12px;
+  transform: rotate(6deg);
+  box-shadow: 3px 3px 0 var(--ink);
+  z-index: 2;
+}
+.ctn-card h3 {
+  font-family: var(--fun);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.15;
+  cursor: pointer;
+}
+.ctn-card .ctn-opt { font-weight: 600; font-size: 0.86rem; color: #7c8a73; margin-top: 2px; }
+.ctn-card .ctn-row { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; gap: 10px; }
+.ctn-price { font-family: var(--fun); font-weight: 800; font-size: 1.4rem; color: var(--green-d); }
+.ctn-price small { font-size: 0.76rem; font-weight: 600; color: #7c8a73; }
+.ctn-add {
+  font-family: var(--fun);
+  font-weight: 700;
+  font-size: 0.9rem;
+  background: var(--green);
+  color: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 40px;
+  padding: 9px 15px;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: 0.14s;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ctn-add:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); background: var(--pink); }
+.ctn-add:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.ctn-card.oos .ctn-add { background: #c4ccbd; pointer-events: none; box-shadow: 3px 3px 0 var(--ink); }
+
+/* ── Store metadata strip ───────────────────────────────────────────────── */
+.ctn-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 18px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.ctn-meta span,
+.ctn-meta a { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); text-decoration: none; }
+.ctn-meta a.wa { color: var(--green-d); font-weight: 700; }
+
+/* ── Cover frame ────────────────────────────────────────────────────────── */
+.ctn-cover {
+  max-width: 1180px;
+  margin: 22px auto 0;
+  padding: 0 22px;
+}
+.ctn-cover-inner {
+  border: 4px solid var(--ink);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+/* ── Language selector ──────────────────────────────────────────────────── */
+.ctn-lang {
+  font-family: var(--fun);
+  font-weight: 700;
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 40px;
+  padding: 6px 12px;
+  box-shadow: 3px 3px 0 var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+.ctn-lang-menu {
+  position: absolute;
+  inset-inline-end: 0;
+  margin-top: 6px;
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  z-index: 31;
+}
+.ctn-lang-menu button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ctn-lang-menu button:hover { background: var(--yellow); }
+
+/* ── Footer ─────────────────────────────────────────────────────────────── */
+.ctn-footer {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 48px 22px 34px;
+  text-align: center;
+}
+.ctn-footer .ctn-brand { justify-content: center; color: var(--yellow); margin-bottom: 14px; }
+.ctn-footer .ctn-badge { background: var(--green); color: #fff; }
+.ctn-fline { font-size: 1rem; font-weight: 500; max-width: 42ch; margin: 0 auto 22px; }
+.ctn-fbtns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 26px; }
+.ctn-fbtns a {
+  font-family: var(--fun);
+  font-weight: 700;
+  background: var(--green);
+  color: #fff;
+  text-decoration: none;
+  border: 3px solid var(--paper);
+  border-radius: 40px;
+  padding: 10px 20px;
+}
+.ctn-flegal {
+  font-size: 0.8rem;
+  opacity: 0.7;
+  border-top: 2px dashed rgba(254, 247, 228, 0.25);
+  padding-top: 20px;
+  max-width: 50ch;
+  margin: 0 auto;
+}
+
+/* ── Overlay skins (cart drawer + product modal) ────────────────────────── */
+.ctn-overlay { font-family: var(--body); color: var(--ink); }
+/* NOTE: ctn-sheet sits on the SAME element as ctn-overlay, so this must be a
+   standalone selector (not `.ctn-overlay .ctn-sheet`, which is a descendant
+   match and would never apply — leaving the drawer/modal transparent). */
+.ctn-sheet {
+  background: var(--paper);
+  border: 4px solid var(--ink);
+  box-shadow: var(--shadow);
+}
+.ctn-overlay h2,
+.ctn-overlay h3 { font-family: var(--fun); }
+.ctn-cta {
+  font-family: var(--fun);
+  font-weight: 700;
+  background: var(--green);
+  color: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 40px;
+  box-shadow: var(--shadow);
+  transition: 0.15s;
+  cursor: pointer;
+}
+.ctn-cta:hover { transform: translate(-2px, -2px); box-shadow: 9px 9px 0 var(--ink); }
+.ctn-cta:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
+.ctn-cta:disabled { background: #c4ccbd; cursor: not-allowed; transform: none; box-shadow: 3px 3px 0 var(--ink); }
+.ctn-chip {
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: 0.12s;
+}
+.ctn-chip.sel { background: var(--yellow); }
+.ctn-bar {
+  background: var(--green);
+  color: #fff;
+  border-top: 4px solid var(--ink);
+  font-family: var(--fun);
+}

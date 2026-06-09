@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+/*
+ * PRD-addons §1 — semantic design tokens. Each accent maps to ONE role:
+ *   interactive-blue → catalog nav + add-to-cart
+ *   cart-orange      → persistent cart bar / cart state
+ *   whatsapp-green   → terminal checkout CTA only
+ * Tailwind v4 turns each --color-* token into utilities (bg-*, text-*, ...).
+ */
+@theme {
+  --color-page: #f9fafb;
+  --color-interactive-blue: #3b82f6;
+  --color-cart-orange: #f97316;
+  --color-whatsapp-green: #22c55e;
+}
+
+html {
+  scroll-behavior: smooth;
+}

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>High Canna Farm — Cartoon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1d2a1a;--paper:#fef7e4;--green:#3fb950;--green-d:#2a8c39;
+  --pink:#ff7eb3;--blue:#5ec6ff;--orange:#ff9f43;--yellow:#ffd23f;--purple:#b388ff;
+  --shadow:6px 6px 0 var(--ink);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:170px}
+body{background:var(--paper);color:var(--ink);font-family:'Fredoka',sans-serif;font-weight:500;line-height:1.6;overflow-x:hidden;
+  background-image:radial-gradient(var(--green) 1.4px,transparent 1.4px);background-size:26px 26px;background-position:-13px -13px}
+.fun{font-family:'Baloo 2',cursive}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+@keyframes pop{0%{transform:scale(.8);opacity:0}60%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .5s cubic-bezier(.3,1.4,.5,1) both}
+.p1{animation-delay:.08s}.p2{animation-delay:.16s}.p3{animation-delay:.24s}.p4{animation-delay:.32s}
+
+/* top bar */
+.util{background:var(--ink);color:var(--paper);display:flex;justify-content:center;gap:30px;flex-wrap:wrap;
+  padding:9px 20px;font-size:.82rem;font-weight:600;letter-spacing:.02em}
+.util span{display:inline-flex;align-items:center;gap:7px}
+.util a{color:var(--yellow);text-decoration:none}
+
+/* nav */
+nav{position:sticky;top:0;z-index:90;display:flex;justify-content:space-between;align-items:center;gap:14px;
+  padding:16px 28px;background:var(--paper);border-bottom:4px solid var(--ink)}
+.brand{font-family:'Baloo 2';font-weight:800;font-size:1.5rem;color:var(--green-d);display:flex;align-items:center;gap:8px;letter-spacing:-.01em}
+.brand .badge{background:var(--green);color:#fff;border:3px solid var(--ink);border-radius:50%;width:38px;height:38px;display:grid;place-items:center;box-shadow:3px 3px 0 var(--ink);font-size:1.1rem}
+.nav-cta{font-family:'Baloo 2';font-weight:700;font-size:1rem;background:var(--green);color:#fff;text-decoration:none;
+  border:3px solid var(--ink);border-radius:40px;padding:11px 22px;box-shadow:var(--shadow);transition:.15s}
+.nav-cta:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 var(--ink)}
+.nav-cta:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+@media(max-width:700px){nav{padding:14px 18px}.brand{font-size:1.15rem}.brand .badge{width:32px;height:32px}.nav-cta{font-size:.85rem;padding:9px 16px}}
+
+/* hero */
+header{position:relative;padding:70px 28px 90px;text-align:center;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;z-index:0}
+.b1{width:260px;height:260px;background:var(--pink);top:-60px;left:-40px}
+.b2{width:200px;height:200px;background:var(--blue);bottom:0;right:-30px}
+.b3{width:150px;height:150px;background:var(--yellow);top:40px;right:18%}
+header>*{position:relative;z-index:1}
+.mascot{width:130px;margin:0 auto 8px;display:block;animation:bob 4s ease-in-out infinite}
+h1{font-family:'Baloo 2';font-weight:800;font-size:clamp(2.6rem,8vw,5.5rem);line-height:1;letter-spacing:-.02em;color:var(--ink)}
+h1 .hl{color:var(--green-d);position:relative;display:inline-block}
+h1 .hl::after{content:"";position:absolute;left:-4px;right:-4px;bottom:6px;height:14px;background:var(--yellow);z-index:-1;border-radius:8px;transform:rotate(-1.5deg)}
+.lede{max-width:520px;margin:22px auto 0;font-size:1.18rem;font-weight:500}
+.hero-cta{display:inline-flex;gap:8px;align-items:center;margin-top:30px;font-family:'Baloo 2';font-weight:700;font-size:1.15rem;
+  background:var(--pink);color:#fff;text-decoration:none;border:3px solid var(--ink);border-radius:50px;padding:15px 34px;box-shadow:var(--shadow);transition:.15s}
+.hero-cta:hover{transform:translate(-2px,-2px) rotate(-1deg);box-shadow:9px 9px 0 var(--ink)}
+.hero-cta:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+
+/* category nav */
+.cats{position:sticky;top:71px;z-index:80;display:flex;gap:10px;overflow-x:auto;padding:14px 20px;
+  background:var(--paper);border-bottom:4px solid var(--ink);scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats a{flex:none;font-family:'Baloo 2';font-weight:700;font-size:.95rem;text-decoration:none;color:var(--ink);
+  background:#fff;border:3px solid var(--ink);border-radius:40px;padding:7px 16px;box-shadow:3px 3px 0 var(--ink);white-space:nowrap;transition:.15s}
+.cats a:hover{transform:translate(-1px,-1px) rotate(-1deg);background:var(--yellow)}
+@media(max-width:700px){.cats{top:67px}}
+
+main{padding:30px 28px 60px;max-width:1180px;margin:0 auto}
+@media(max-width:700px){main{padding:24px 18px 50px}}
+.section-head{display:flex;align-items:center;gap:14px;margin:60px 0 28px}
+.section-head h2{font-family:'Baloo 2';font-weight:800;font-size:clamp(1.8rem,5vw,2.8rem);color:var(--ink)}
+.section-head .ico{font-size:2rem;background:#fff;border:3px solid var(--ink);border-radius:16px;width:54px;height:54px;
+  display:grid;place-items:center;box-shadow:var(--shadow);transform:rotate(-4deg)}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:4px solid var(--ink);border-radius:24px;padding:18px;box-shadow:var(--shadow);transition:.16s;position:relative;display:flex;flex-direction:column}
+.card:hover{transform:translate(-3px,-3px) rotate(-.8deg);box-shadow:10px 10px 0 var(--ink)}
+.tile{aspect-ratio:1;border-radius:18px;border:3px solid var(--ink);margin-bottom:16px;position:relative;overflow:hidden;display:grid;place-items:center}
+.tile .face{width:50%;animation:bob 5s ease-in-out infinite}
+.card.oos{filter:saturate(.65)}
+.stamp{position:absolute;top:12px;right:-6px;background:#ff5c5c;color:#fff;font-family:'Baloo 2';font-weight:800;font-size:.78rem;
+  border:3px solid var(--ink);border-radius:30px;padding:5px 12px;transform:rotate(6deg);box-shadow:3px 3px 0 var(--ink)}
+.card h3{font-family:'Baloo 2';font-weight:700;font-size:1.35rem;line-height:1.1}
+.card .opt{font-weight:600;font-size:.88rem;color:#7c8a73;margin-top:2px}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px}
+.price{font-family:'Baloo 2';font-weight:800;font-size:1.5rem;color:var(--green-d)}
+.price small{font-size:.78rem;font-weight:600;color:#7c8a73}
+.order{font-family:'Baloo 2';font-weight:700;font-size:.92rem;background:var(--green);color:#fff;text-decoration:none;
+  border:3px solid var(--ink);border-radius:40px;padding:10px 16px;box-shadow:3px 3px 0 var(--ink);transition:.14s;white-space:nowrap}
+.order:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);background:var(--pink)}
+.order:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.card.oos .order{background:#c4ccbd;pointer-events:none;box-shadow:3px 3px 0 var(--ink)}
+
+footer{background:var(--ink);color:var(--paper);border-top:4px solid var(--ink);padding:54px 28px 36px;text-align:center}
+footer .brand{justify-content:center;color:var(--yellow);margin-bottom:16px}
+footer .brand .badge{background:var(--green);color:#fff}
+.fline{font-size:1.05rem;font-weight:500;max-width:40ch;margin:0 auto 26px}
+.fbtns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
+.fbtns a{font-family:'Baloo 2';font-weight:700;background:var(--green);color:#fff;text-decoration:none;border:3px solid var(--paper);border-radius:40px;padding:11px 22px}
+.flegal{font-size:.82rem;opacity:.7;border-top:2px dashed rgba(254,247,228,.25);padding-top:22px;max-width:50ch;margin:0 auto}
+</style>
+</head>
+<body>
+
+<div class="util">
+  <span>🕗 Open 08:00 – 00:00</span><span>🚚 Delivery anywhere in Thailand</span>
+  <span>📞 <a href="tel:0926969979">092 696 9979</a></span><span>🌐 EN</span>
+</div>
+
+<nav>
+  <div class="brand"><span class="badge">🌿</span>High Canna Farm</div>
+  <a class="nav-cta" href="https://wa.me/66926969979">💬 Order on WhatsApp</a>
+</nav>
+
+<header>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <svg class="mascot" viewBox="0 0 120 120">
+    <g stroke="#1d2a1a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M60 108C60 74 36 58 60 18c24 40 0 56 0 90Z" fill="#3fb950"/>
+      <path d="M60 92c-14-6-24-16-30-30M60 92c14-6 24-16 30-30" fill="none"/>
+      <circle cx="50" cy="62" r="4.5" fill="#1d2a1a" stroke="none"/>
+      <circle cx="70" cy="62" r="4.5" fill="#1d2a1a" stroke="none"/>
+      <path d="M51 74c5 5 13 5 18 0" fill="none"/>
+      <circle cx="44" cy="72" r="4" fill="#ff7eb3" stroke="none" opacity=".7"/>
+      <circle cx="76" cy="72" r="4" fill="#ff7eb3" stroke="none" opacity=".7"/>
+    </g>
+  </svg>
+  <h1 class="pop">Good vibes,<br><span class="hl">grown fresh</span> 🌞</h1>
+  <p class="lede pop p1">Browse the menu, tap a treat, and order in two taps on WhatsApp. We deliver smiles (and goodies) anywhere in Thailand!</p>
+  <a class="hero-cta pop p2" href="https://wa.me/66926969979">Start your order →</a>
+</header>
+
+<div class="cats" id="cats"></div>
+<main id="catalog"></main>
+
+<footer>
+  <div class="brand"><span class="badge">🌿</span>High Canna Farm</div>
+  <p class="fline">Tap, chat, done. Premium picks delivered with a smile across Thailand, 08:00–00:00 every day.</p>
+  <div class="fbtns"><a href="https://wa.me/66926969979">💬 WhatsApp</a><a href="tel:0926969979">📞 Call us</a></div>
+  <p class="flegal">© 2026 High Canna Farm · For adults 20+ only · Please enjoy responsibly and keep out of reach of children.</p>
+</footer>
+
+<script>
+const WA="https://wa.me/66926969979";
+const colors=["#ff7eb3","#5ec6ff","#ffd23f","#b388ff","#ff9f43","#3fb950"];
+function face(c){return `<svg class="face" viewBox="0 0 100 100"><g stroke="#1d2a1a" stroke-width="4" stroke-linejoin="round"><path d="M50 92C50 62 30 48 50 14c20 34 0 48 0 78Z" fill="${c}"/><circle cx="42" cy="56" r="3.5" fill="#1d2a1a" stroke="none"/><circle cx="58" cy="56" r="3.5" fill="#1d2a1a" stroke="none"/><path d="M43 66c4 4 10 4 14 0" fill="none"/></g></svg>`;}
+const catalog=[
+  {icon:"🎁",name:"Promotion Set",products:[
+    {name:"CBD Oil",price:"590",opt:"1 option"},
+    {name:"License",price:"3,000",opt:"1 option"},
+    {name:"Welcome Bundle",price:"4,000",from:true,opt:"2 options"}]},
+  {icon:"🍁",name:"Premium Flowers",products:[
+    {name:"Northern Lights",price:"350",from:true,opt:"3 options"}]},
+  {icon:"🌀",name:"Hybrid",products:[
+    {name:"Double Cherry Pie",price:"590",opt:"1 option"},
+    {name:"Cake Crusher",price:"420",opt:"1 option"}]},
+  {icon:"🍪",name:"Edibles",products:[
+    {name:"Mango THC Gummies",price:"600",from:true,opt:"2 options"}]},
+  {icon:"🌀",name:"Sativa",products:[
+    {name:"Sun Dart",price:"350",opt:"1 option"},
+    {name:"Lemon Haze",price:"400",from:true,opt:"2 options",oos:true}]},
+  {icon:"🌀",name:"Indica",products:[
+    {name:"Dark Matter",price:"500",opt:"1 option"}]}
+];
+const cats=document.getElementById('cats'),main=document.getElementById('catalog');let ci=0;
+catalog.forEach((c,i)=>{
+  cats.innerHTML+=`<a href="#cat${i}">${c.icon} ${c.name}</a>`;
+  let cards=c.products.map(p=>{
+    const col=colors[ci++%colors.length];
+    return `<div class="card pop ${p.oos?'oos':''}">
+      <div class="tile" style="background:${col}33">${face(col)}${p.oos?'<span class="stamp">Sold out!</span>':''}</div>
+      <h3>${p.name}</h3><div class="opt">${p.opt}</div>
+      <div class="row">
+        <div class="price">${p.from?'<small>from </small>':''}${p.price} ฿</div>
+        <a class="order" href="${WA}?text=${encodeURIComponent("Hi! I'd love to order: "+p.name+" 🌿")}">${p.oos?'Sold out':'Add 🛒'}</a>
+      </div></div>`;}).join('');
+  main.innerHTML+=`<section id="cat${i}"><div class="section-head"><span class="ico">${c.icon}</span><h2>${c.name}</h2></div><div class="grid">${cards}</div></section>`;
+});
+</script>
+</body>
+</html>

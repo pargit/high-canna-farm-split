@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm view *)",
+      "Bash(npm install *)",
+      "Bash(node -e \"const p=require\\('./node_modules/eslint-config-next/package.json'\\); console.log\\('version', p.version\\); console.log\\('main', p.main\\); console.log\\('exports', JSON.stringify\\(p.exports,null,2\\)\\)\")",
+      "Bash(grep -E \"^\\(K:|[A-Z]:\\\\\\\\\\\\\\\\|components|lib|app|  [0-9]+:[0-9]+|✖\\)\")",
+      "Bash(taskkill /PID 15172 /F)",
+      "Bash(netstat -ano)",
+      "PowerShell($p = \\(Get-NetTCPConnection -LocalPort 3000 -State Listen -ErrorAction SilentlyContinue\\).OwningProcess; if \\($p\\) { Stop-Process -Id $p -Force; \"stopped PID $p\" } else { \"nothing on 3000\" }; Start-Sleep -Seconds 1)"
+    ]
+  }
+}
