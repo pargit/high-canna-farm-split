@@ -32,6 +32,7 @@ export async function getAdminBusiness(): Promise<Business | null> {
     id: data.id,
     name: data.name,
     theme: coerceTheme(data.theme),
+    theme_local_thai: coerceTheme(data.theme_local_thai),
     cover_media_urls: data.cover_media_urls ?? [],
     menu_language: data.menu_language ?? "English",
     show_translate_button: data.show_translate_button ?? true,

@@ -12,7 +12,13 @@
       "Bash(git commit -q -m 'feat: Phase 2 — category pills filter the grid \\(All default\\) *)",
       "Bash(NEXT_PUBLIC_SITE_TARGET=local_thai npm run build)",
       "Bash(echo \"exit: $?\")",
-      "Bash(git commit -q -m 'feat: Phase 3 — back-to-top, modal X fix, category meta-tag *)"
+      "Bash(git commit -q -m 'feat: Phase 3 — back-to-top, modal X fix, category meta-tag *)",
+      "Bash(git commit -q -m 'docs: document Option A two-project build-time site routing *)",
+      "Bash(gh auth *)",
+      "Bash(gh repo *)",
+      "Bash(git remote *)",
+      "Bash(git push *)",
+      "Bash(git commit -q -m 'feat: per-site storefront theme selection *)"
     ]
   }
 }

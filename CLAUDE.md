@@ -64,13 +64,15 @@ Both deployments hit the **same Supabase DB**; isolation is enforced by the buil
 
 ## Storefront themes (how to add a new one)
 
-Swappable visual skins chosen in Admin → Settings (`businesses.theme`). Live: `classic`, `cartoon`, and `luxury`. A theme is a visual skin over identical logic — never a functional fork.
+Swappable visual skins chosen in Admin → Settings. Live: `classic`, `cartoon`, and `luxury`. A theme is a visual skin over identical logic — never a functional fork.
+
+**Per-site theme:** the two sites pick themes independently. `businesses.theme` is the Tourist (Site B) theme; `businesses.theme_local_thai` is the Local Thai (Site A) theme. `lib/data.ts` resolves the effective theme for the active build into `business.theme`, so storefront code stays target-agnostic. Admin → Settings shows both pickers.
 
 ### Recipe — adding a theme `X`:
 1. **DB:** Add migration `000N_theme_X.sql` extending the check constraint to allow `'X'`.
 2. **Type:** Add `"X"` to the `Theme` union in `lib/types.ts`.
 3. **Mapping:** Register `X` within the allowed mapping sets in `lib/data.ts` and `lib/admin/data.ts`.
-4. **Admin picker:** Add option to `components/admin/SettingsForm.tsx`.
+4. **Admin picker:** Add the option to the `THEME_OPTIONS` array in `components/admin/SettingsForm.tsx` (drives both the per-site pickers).
 5. **Fonts:** Add to `lib/fonts.ts` as `next/font` CSS variables.
 6. **CSS:** `app/X.css`, every selector scoped under a unique root class (e.g., `.lux`) so it cannot leak.
 7. **Components:** Create directory `components/X/` and implement the storefront shell. Call layout overrides dynamically.

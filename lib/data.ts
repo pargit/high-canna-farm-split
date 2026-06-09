@@ -22,6 +22,7 @@ interface BusinessRow {
   id: string;
   name: string;
   theme: string | null;
+  theme_local_thai: string | null;
   cover_media_urls: string[] | null;
   menu_language: string | null;
   show_translate_button: boolean | null;
@@ -80,10 +81,15 @@ interface ProductRow {
 }
 
 function mapBusiness(r: BusinessRow): Business {
+  // Resolve the effective storefront theme for THIS build's site so every
+  // storefront consumer (Catalog, modal/cart skins) just reads business.theme.
+  const effectiveTheme =
+    SITE_TARGET === "local_thai" ? coerceTheme(r.theme_local_thai) : coerceTheme(r.theme);
   return {
     id: r.id,
     name: r.name,
-    theme: coerceTheme(r.theme),
+    theme: effectiveTheme,
+    theme_local_thai: coerceTheme(r.theme_local_thai),
     cover_media_urls: r.cover_media_urls ?? [],
     menu_language: r.menu_language ?? "English",
     show_translate_button: r.show_translate_button ?? true,
@@ -142,7 +148,12 @@ function mapProduct(r: ProductRow): Product {
 }
 
 export async function getBusiness(): Promise<Business> {
-  if (!isSupabaseConfigured) return seedBusiness;
+  if (!isSupabaseConfigured) {
+    // Resolve the seed theme the same way the DB path does.
+    const theme =
+      SITE_TARGET === "local_thai" ? seedBusiness.theme_local_thai : seedBusiness.theme;
+    return { ...seedBusiness, theme };
+  }
   const supabase = await createClient();
   const { data } = await supabase.from("businesses").select("*").limit(1).single();
   return data ? mapBusiness(data as BusinessRow) : seedBusiness;

@@ -13,6 +13,7 @@ export const business: Business = {
   id: "biz-1",
   name: "High Canna Farm",
   theme: "classic",
+  theme_local_thai: "classic",
   cover_media_urls: [img("cover-farm"), img("cover-buds"), img("cover-shop")],
   menu_language: "English",
   show_translate_button: true,

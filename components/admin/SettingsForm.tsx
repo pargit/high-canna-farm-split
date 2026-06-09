@@ -11,10 +11,17 @@ const field = "mb-1 block text-sm font-medium";
 const input =
   "w-full rounded-xl border border-gray-200 px-3 py-2 text-sm outline-none focus:border-interactive-blue";
 
+const THEME_OPTIONS = [
+  { value: "classic", title: "Classic", desc: "Clean, minimal storefront." },
+  { value: "cartoon", title: "Cartoon", desc: "Playful sticker style, thick outlines." },
+  { value: "luxury", title: "Luxury", desc: "Dark green & gold, elegant serif." },
+] as const;
+
 export function SettingsForm({ business }: { business: Business }) {
   const [form, setForm] = useState<BusinessInput>({
     name: business.name,
     theme: business.theme,
+    theme_local_thai: business.theme_local_thai,
     location_text: business.location_text,
     location_text_he: business.location_text_he ?? "",
     location_text_th: business.location_text_th ?? "",
@@ -30,6 +37,32 @@ export function SettingsForm({ business }: { business: Business }) {
 
   const set = <K extends keyof BusinessInput>(key: K, val: BusinessInput[K]) =>
     setForm((f) => ({ ...f, [key]: val }));
+
+  // One theme picker, reused per site target.
+  const themePicker = (key: "theme" | "theme_local_thai", label: string, hint: string) => (
+    <div>
+      <label className={field}>{label}</label>
+      <div className="grid grid-cols-3 gap-3">
+        {THEME_OPTIONS.map((opt) => {
+          const active = form[key] === opt.value;
+          return (
+            <button
+              key={opt.value}
+              type="button"
+              onClick={() => set(key, opt.value)}
+              className={`rounded-xl border-2 p-3 text-start transition ${
+                active ? "border-interactive-blue bg-blue-50" : "border-gray-200 hover:border-gray-300"
+              }`}
+            >
+              <span className="block text-sm font-semibold">{opt.title}</span>
+              <span className="block text-xs text-gray-500">{opt.desc}</span>
+            </button>
+          );
+        })}
+      </div>
+      <p className="mt-1 text-xs text-gray-400">{hint}</p>
+    </div>
+  );
 
   const save = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -47,34 +80,16 @@ export function SettingsForm({ business }: { business: Business }) {
         <input className={input} value={form.name} onChange={(e) => set("name", e.target.value)} required />
       </div>
 
-      <div>
-        <label className={field}>Storefront theme</label>
-        <div className="grid grid-cols-3 gap-3">
-          {([
-            { value: "classic", title: "Classic", desc: "Clean, minimal storefront." },
-            { value: "cartoon", title: "Cartoon", desc: "Playful sticker style, thick outlines." },
-            { value: "luxury", title: "Luxury", desc: "Dark green & gold, elegant serif." },
-          ] as const).map((opt) => {
-            const active = form.theme === opt.value;
-            return (
-              <button
-                key={opt.value}
-                type="button"
-                onClick={() => set("theme", opt.value)}
-                className={`rounded-xl border-2 p-3 text-start transition ${
-                  active
-                    ? "border-interactive-blue bg-blue-50"
-                    : "border-gray-200 hover:border-gray-300"
-                }`}
-              >
-                <span className="block text-sm font-semibold">{opt.title}</span>
-                <span className="block text-xs text-gray-500">{opt.desc}</span>
-              </button>
-            );
-          })}
-        </div>
-        <p className="mt-1 text-xs text-gray-400">Changes what every customer sees on the storefront.</p>
-      </div>
+      {themePicker(
+        "theme",
+        "Tourist site theme",
+        "Theme for the English / Hebrew tourist site (NEXT_PUBLIC_SITE_TARGET=tourist).",
+      )}
+      {themePicker(
+        "theme_local_thai",
+        "Local Thai site theme",
+        "Theme for the Thai-only local site (NEXT_PUBLIC_SITE_TARGET=local_thai).",
+      )}
 
       <div>
         <label className={field}>Cover media (carousel on the storefront)</label>

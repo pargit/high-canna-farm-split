@@ -25,7 +25,9 @@ export function coerceTheme(value: string | null | undefined): Theme {
 export interface Business {
   id: string;
   name: string;
-  theme: Theme;
+  theme: Theme; // Tourist (Site B) theme; on the customer storefront this holds
+  // the effective theme already resolved for the active site (see lib/data.ts).
+  theme_local_thai: Theme; // Local Thai (Site A) theme (raw; used by admin)
   cover_media_urls: string[];
   menu_language: string;
   show_translate_button: boolean;

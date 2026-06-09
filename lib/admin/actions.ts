@@ -17,7 +17,8 @@ function revalidateStore() {
 // ── Business / store settings ────────────────────────────────────────────────
 export interface BusinessInput {
   name: string;
-  theme: Theme;
+  theme: Theme; // Tourist (Site B) storefront theme
+  theme_local_thai: Theme; // Local Thai (Site A) storefront theme
   location_text: string;
   location_text_he: string;
   location_text_th: string;
