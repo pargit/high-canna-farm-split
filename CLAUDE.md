@@ -30,6 +30,19 @@ The application splits into two entirely separate, isolated runtime profiles con
 
 All customer-facing queries in `lib/data.ts` must forcefully inject this filter to prevent pricing cross-exposure on the client side.
 
+### Deployment / site routing
+
+`NEXT_PUBLIC_SITE_TARGET` is **build-time** — inlined into the bundle at `npm run build`. One build = one site. The active target is resolved/validated once in `lib/site.ts`; an absent value defaults to `tourist`, any other value fails the build.
+
+Each site is therefore a **separate deployment of the same repo** (two Vercel projects, or two envs), each with its own domain. Domain → site is a deploy-config mapping, NOT runtime host detection:
+
+| Project  | env                              | domain (example)            |
+| -------- | -------------------------------- | --------------------------- |
+| tourist  | `NEXT_PUBLIC_SITE_TARGET=tourist`    | `high-canna-farm.com`       |
+| thai     | `NEXT_PUBLIC_SITE_TARGET=local_thai` | `thai.high-canna-farm.com`  |
+
+Both deployments hit the **same Supabase DB**; isolation is enforced by the build-baked `site_target` filter in `lib/data.ts`, not by the database. Migration `0006` must be applied to the live DB before either site queries it.
+
 ## Code map
 
 - `lib/types.ts` — domain types mirroring the SQL schema (includes `site_target` field on variations).

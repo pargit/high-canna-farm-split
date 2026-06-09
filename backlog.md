@@ -24,7 +24,8 @@ All upcoming development tasks organized by execution phase.
 ---
 
 ## Future Enhancements & Operations
-- [ ] Execute database production migrations `0002_review_uploads.sql` and `0003_i18n_fields.sql` on the live database layer.
-- [ ] Initialize repository structure via `git init` and complete Vercel project environment hosting integration.
+- [ ] Execute database production migrations `0002_review_uploads.sql`, `0003_i18n_fields.sql`, and `0006_site_pricing_isolation.sql` on the live database layer (0006 required before either site queries variations).
+- [x] Initialize repository structure via `git init` (fresh local repo, no remote yet).
+- [ ] Vercel hosting — **two projects from this repo** (Option A, build-time site routing per CLAUDE.md §Deployment): one with `NEXT_PUBLIC_SITE_TARGET=tourist`, one with `local_thai`, each assigned its own domain. Add a remote and push first.
 - [ ] Swap development mock resource images (`picsum`) out for real media uploads.
 - [ ] Generate production-ready PWA asset icon variants (192px and 512px maskable PNG formats) to replace the stock `icon.svg` vector placeholder.
